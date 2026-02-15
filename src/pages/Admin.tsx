@@ -4,6 +4,8 @@ import AdminHeader from '@/components/admin/AdminHeader';
 import DashboardOverview from '@/components/admin/DashboardOverview';
 import BookingsManager from '@/components/admin/BookingsManager';
 import CustomersManager from '@/components/admin/CustomersManager';
+import ServicesManager from '@/components/admin/ServicesManager';
+import StaffManager from '@/components/admin/StaffManager';
 import AnalyticsView from '@/components/admin/AnalyticsView';
 import SettingsView from '@/components/admin/SettingsView';
 
@@ -37,6 +39,10 @@ const Admin: React.FC = () => {
         return <BookingsManager />;
       case 'customers':
         return <CustomersManager />;
+      case 'services':
+        return <ServicesManager />;
+      case 'staff':
+        return <StaffManager />;
       case 'analytics':
         return <AnalyticsView />;
       case 'settings':
@@ -92,9 +98,8 @@ const Admin: React.FC = () => {
 
       {/* Main Content */}
       <div
-        className={`transition-all duration-500 ease-out ${
-          isMobile ? 'ml-0' : sidebarCollapsed ? 'ml-[72px]' : 'ml-[260px]'
-        }`}
+        className={`transition-all duration-500 ease-out ${isMobile ? 'ml-0' : sidebarCollapsed ? 'ml-[72px]' : 'ml-[260px]'
+          }`}
       >
         {/* Header */}
         <AdminHeader

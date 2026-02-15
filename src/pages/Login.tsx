@@ -40,7 +40,18 @@ const Login: React.FC = () => {
         if (result.error) {
             setError(result.error);
         } else {
-            navigate(from !== '/login' && from !== '/register' ? from : isAdminMode ? '/admin' : '/', { replace: true });
+            // Check actual user role from response
+            const isUserAdmin = result.user?.role === 'admin';
+
+            if (isUserAdmin) {
+                navigate('/admin', { replace: true });
+            } else {
+                // Determine redirect path for non-admins
+                const target = from !== '/login' && from !== '/register' && from !== '/admin'
+                    ? from
+                    : '/';
+                navigate(target, { replace: true });
+            }
         }
     };
 
@@ -112,8 +123,8 @@ const Login: React.FC = () => {
                         <button
                             onClick={() => { setIsAdminMode(false); setError(''); }}
                             className={`flex items-center gap-2 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] transition-all border ${!isAdminMode
-                                    ? 'bg-[#D4AF37]/10 text-[#D4AF37] border-[#D4AF37]/30'
-                                    : 'bg-transparent text-white/30 border-white/5 hover:border-white/15'
+                                ? 'bg-[#D4AF37]/10 text-[#D4AF37] border-[#D4AF37]/30'
+                                : 'bg-transparent text-white/30 border-white/5 hover:border-white/15'
                                 }`}
                         >
                             <User className="w-3.5 h-3.5" /> Client
@@ -121,8 +132,8 @@ const Login: React.FC = () => {
                         <button
                             onClick={() => { setIsAdminMode(true); setError(''); }}
                             className={`flex items-center gap-2 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] transition-all border ${isAdminMode
-                                    ? 'bg-[#D4AF37]/10 text-[#D4AF37] border-[#D4AF37]/30'
-                                    : 'bg-transparent text-white/30 border-white/5 hover:border-white/15'
+                                ? 'bg-[#D4AF37]/10 text-[#D4AF37] border-[#D4AF37]/30'
+                                : 'bg-transparent text-white/30 border-white/5 hover:border-white/15'
                                 }`}
                         >
                             <Shield className="w-3.5 h-3.5" /> Admin

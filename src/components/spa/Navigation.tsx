@@ -12,7 +12,7 @@ interface NavigationProps {
 const Navigation: React.FC<NavigationProps> = ({ isScrolled, onBookNow, scrollTo }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated, logout, isAdmin } = useAuth();
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -33,8 +33,8 @@ const Navigation: React.FC<NavigationProps> = ({ isScrolled, onBookNow, scrollTo
   return (
     <>
       <nav className={`fixed w-full z-50 transition-all duration-1000 ease-out ${isScrolled
-          ? 'bg-[#0a0a0a]/80 backdrop-blur-2xl shadow-[0_1px_0_rgba(212,175,55,0.1)] py-4'
-          : 'bg-transparent py-8'
+        ? 'bg-[#0a0a0a]/80 backdrop-blur-2xl shadow-[0_1px_0_rgba(212,175,55,0.1)] py-4'
+        : 'bg-transparent py-8'
         }`}>
         <div className="max-w-[1400px] mx-auto px-8 flex justify-between items-center">
           <div
@@ -61,12 +61,14 @@ const Navigation: React.FC<NavigationProps> = ({ isScrolled, onBookNow, scrollTo
                 <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-[1px] bg-[#D4AF37] transition-all duration-500 group-hover:w-full" />
               </button>
             ))}
-            <button
-              onClick={onBookNow}
-              className="ml-4 bg-transparent border border-[#D4AF37]/40 text-[#D4AF37] px-8 py-2.5 text-[11px] font-semibold uppercase tracking-[0.25em] hover:bg-[#D4AF37] hover:text-[#0a0a0a] transition-all duration-500 hover:shadow-[0_0_30px_rgba(212,175,55,0.2)]"
-            >
-              Reserve
-            </button>
+            {!isAdmin && (
+              <button
+                onClick={onBookNow}
+                className="ml-4 bg-transparent border border-[#D4AF37]/40 text-[#D4AF37] px-8 py-2.5 text-[11px] font-semibold uppercase tracking-[0.25em] hover:bg-[#D4AF37] hover:text-[#0a0a0a] transition-all duration-500 hover:shadow-[0_0_30px_rgba(212,175,55,0.2)]"
+              >
+                Reserve
+              </button>
+            )}
 
             {/* Auth Button */}
             {isAuthenticated ? (
@@ -91,12 +93,21 @@ const Navigation: React.FC<NavigationProps> = ({ isScrolled, onBookNow, scrollTo
                       <p className="text-[10px] text-white/30 truncate">{user?.email}</p>
                     </div>
                     <div className="py-1">
-                      <a
-                        href="/profile"
-                        className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/50 font-light hover:bg-white/[0.04] hover:text-[#D4AF37] transition-colors"
-                      >
-                        <User className="w-4 h-4" /> My Profile
-                      </a>
+                      {isAdmin ? (
+                        <a
+                          href="/admin"
+                          className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/50 font-light hover:bg-white/[0.04] hover:text-[#D4AF37] transition-colors"
+                        >
+                          <User className="w-4 h-4" /> Admin Panel
+                        </a>
+                      ) : (
+                        <a
+                          href="/profile"
+                          className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/50 font-light hover:bg-white/[0.04] hover:text-[#D4AF37] transition-colors"
+                        >
+                          <User className="w-4 h-4" /> My Profile
+                        </a>
+                      )}
                       <button
                         onClick={handleLogout}
                         className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-white/50 font-light hover:bg-white/[0.04] hover:text-red-400 transition-colors"
@@ -142,20 +153,28 @@ const Navigation: React.FC<NavigationProps> = ({ isScrolled, onBookNow, scrollTo
             {item}
           </button>
         ))}
-        <button
-          onClick={() => { onBookNow(); setMobileOpen(false); }}
-          className="mt-4 border border-[#D4AF37]/40 text-[#D4AF37] px-12 py-4 text-sm font-semibold uppercase tracking-[0.25em] hover:bg-[#D4AF37] hover:text-[#0a0a0a] transition-all duration-500"
-        >
-          Reserve Now
-        </button>
+        {!isAdmin && (
+          <button
+            onClick={() => { onBookNow(); setMobileOpen(false); }}
+            className="mt-4 border border-[#D4AF37]/40 text-[#D4AF37] px-12 py-4 text-sm font-semibold uppercase tracking-[0.25em] hover:bg-[#D4AF37] hover:text-[#0a0a0a] transition-all duration-500"
+          >
+            Reserve Now
+          </button>
+        )}
 
         {/* Mobile auth */}
         <div className="mt-4">
           {isAuthenticated ? (
             <div className="flex flex-col items-center gap-4">
-              <a href="/profile" className="text-white/50 text-sm hover:text-[#D4AF37] transition-colors flex items-center gap-2">
-                <User className="w-4 h-4" /> My Profile
-              </a>
+              {isAdmin ? (
+                <a href="/admin" className="text-white/50 text-sm hover:text-[#D4AF37] transition-colors flex items-center gap-2">
+                  <User className="w-4 h-4" /> Admin Panel
+                </a>
+              ) : (
+                <a href="/profile" className="text-white/50 text-sm hover:text-[#D4AF37] transition-colors flex items-center gap-2">
+                  <User className="w-4 h-4" /> My Profile
+                </a>
+              )}
               <button onClick={() => { logout(); setMobileOpen(false); }} className="text-white/30 text-sm hover:text-red-400 transition-colors flex items-center gap-2">
                 <LogOut className="w-4 h-4" /> Logout
               </button>

@@ -13,7 +13,7 @@ const HeroSection: React.FC<HeroProps> = ({ onBookNow, scrollTo }) => {
   return (
     <header className="relative h-screen flex items-center justify-center overflow-hidden bg-[#0a0a0a]">
       {/* Parallax Background */}
-      <div 
+      <div
         className="absolute inset-0 z-0"
         style={{ transform: `translateY(${scrollY * 0.3}px)` }}
       >
@@ -27,7 +27,7 @@ const HeroSection: React.FC<HeroProps> = ({ onBookNow, scrollTo }) => {
       {/* Gradient Overlays */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-transparent to-[#0a0a0a] z-[1]" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/60 via-transparent to-[#0a0a0a]/60 z-[1]" />
-      
+
       {/* Ambient glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#D4AF37]/5 rounded-full blur-[200px] z-[1]" />
 
@@ -43,13 +43,13 @@ const HeroSection: React.FC<HeroProps> = ({ onBookNow, scrollTo }) => {
         </div>
 
         <h1 className="text-5xl md:text-7xl lg:text-8xl text-white/95 leading-[0.95] mb-8 opacity-0 animate-[fadeInUp_1s_0.4s_forwards]">
-          <span className="font-extralight tracking-wide">Silence the noise.</span>
+          <span className="font-extralight tracking-wide">Beyond Relaxation.</span>
           <br />
-          <span className="italic font-light text-[#D4AF37]/80 tracking-normal">Heal at home.</span>
+          <span className="italic font-light text-[#D4AF37]/80 tracking-normal">Real Recovery.</span>
         </h1>
 
         <p className="text-white/40 text-lg md:text-xl max-w-2xl mx-auto mb-16 font-light leading-relaxed opacity-0 animate-[fadeInUp_1s_0.6s_forwards]">
-          Premium Ayurvedic & Physiotherapy wellness, delivered to your doorstep 
+          Premium Ayurvedic & Physiotherapy wellness, delivered to your doorstep
           by certified medical professionals.
         </p>
 
@@ -74,8 +74,8 @@ const HeroSection: React.FC<HeroProps> = ({ onBookNow, scrollTo }) => {
       </div>
 
       {/* Scroll indicator */}
-      <div 
-        onClick={() => scrollTo('services')} 
+      <div
+        onClick={() => scrollTo('services')}
         className="absolute bottom-12 left-1/2 -translate-x-1/2 cursor-pointer z-10 group"
       >
         <div className="flex flex-col items-center gap-3">

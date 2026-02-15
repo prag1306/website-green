@@ -14,6 +14,8 @@ const VIEW_TITLES: Record<AdminView, { title: string; subtitle: string }> = {
   dashboard: { title: 'Dashboard', subtitle: 'Overview of your business' },
   bookings: { title: 'Bookings', subtitle: 'Manage appointments' },
   customers: { title: 'Customers', subtitle: 'Client relationships' },
+  services: { title: 'Services', subtitle: 'Manage treatments & rituals' },
+  staff: { title: 'Staff', subtitle: 'Manage team members' },
   analytics: { title: 'Analytics', subtitle: 'Performance insights' },
   settings: { title: 'Settings', subtitle: 'Configuration' },
 };

@@ -13,7 +13,7 @@ export interface User {
 interface AuthContextType {
     user: User | null;
     loading: boolean;
-    login: (email: string, password: string) => Promise<{ error?: string }>;
+    login: (email: string, password: string) => Promise<{ error?: string; user?: User }>;
     register: (name: string, email: string, phone: string, password: string) => Promise<{ error?: string }>;
     logout: () => void;
     updateProfile: (updates: Partial<Pick<User, 'name' | 'phone'>>) => Promise<{ error?: string }>;
@@ -130,7 +130,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         initAuth();
     }, [initAuth]);
 
-    const login = async (email: string, password: string): Promise<{ error?: string }> => {
+    const login = async (email: string, password: string): Promise<{ error?: string; user?: User }> => {
         try {
             const hash = await hashPassword(password);
             const { data, error } = await supabase
@@ -147,7 +147,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             const userData = dbRowToUser(data);
             setUser(userData);
             localStorage.setItem(SESSION_KEY, JSON.stringify(userData));
-            return {};
+            return { user: userData };
         } catch (err: any) {
             return { error: err.message || 'Login failed' };
         }

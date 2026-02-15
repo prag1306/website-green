@@ -220,15 +220,17 @@ const CustomersView: React.FC = () => {
       <div className="bg-white border border-[#1a1a1a]/5 overflow-x-auto">
         <table className="w-full">
           <thead><tr className="border-b border-[#1a1a1a]/5">{['Customer', 'Sessions', 'Total Spent', 'Tier', 'Plan'].map(h => <th key={h} className="text-left px-6 py-4 text-[10px] text-[#1a1a1a]/40 uppercase tracking-[0.2em] font-semibold">{h}</th>)}</tr></thead>
-          <tbody>{filtered.map(c => { const t = getTier(c.total_spent || 0); return (
-            <tr key={c.id} className="border-b border-[#1a1a1a]/[0.03] hover:bg-[#FAF7F2]/50 transition-colors">
-              <td className="px-6 py-5"><div className="flex items-center gap-3"><div className="w-9 h-9 bg-[#D4AF37]/[0.06] flex items-center justify-center text-[#D4AF37] text-sm">{c.name?.charAt(0)}</div><div><p className="text-sm text-[#1a1a1a] font-light">{c.name}</p><p className="text-[10px] text-[#1a1a1a]/30">{c.email}</p></div></div></td>
-              <td className="px-6 py-5 text-sm text-[#1a1a1a] font-light">{c.total_sessions}</td>
-              <td className="px-6 py-5 text-sm text-[#D4AF37] font-semibold">{formatCurrency(c.total_spent || 0)}</td>
-              <td className="px-6 py-5"><span className={`px-3 py-1 text-[9px] font-bold uppercase tracking-[0.15em] border ${t.c}`}>{t.l}</span></td>
-              <td className="px-6 py-5">{c.membership_plan ? <span className="text-[10px] bg-[#D4AF37]/10 text-[#D4AF37] px-3 py-1 font-semibold tracking-wider uppercase">{c.membership_plan}</span> : <span className="text-[10px] text-[#1a1a1a]/20">No plan</span>}</td>
-            </tr>
-          ); })}</tbody>
+          <tbody>{filtered.map(c => {
+            const t = getTier(c.total_spent || 0); return (
+              <tr key={c.id} className="border-b border-[#1a1a1a]/[0.03] hover:bg-[#FAF7F2]/50 transition-colors">
+                <td className="px-6 py-5"><div className="flex items-center gap-3"><div className="w-9 h-9 bg-[#D4AF37]/[0.06] flex items-center justify-center text-[#D4AF37] text-sm">{c.name?.charAt(0)}</div><div><p className="text-sm text-[#1a1a1a] font-light">{c.name}</p><p className="text-[10px] text-[#1a1a1a]/30">{c.email}</p></div></div></td>
+                <td className="px-6 py-5 text-sm text-[#1a1a1a] font-light">{c.total_sessions}</td>
+                <td className="px-6 py-5 text-sm text-[#D4AF37] font-semibold">{formatCurrency(c.total_spent || 0)}</td>
+                <td className="px-6 py-5"><span className={`px-3 py-1 text-[9px] font-bold uppercase tracking-[0.15em] border ${t.c}`}>{t.l}</span></td>
+                <td className="px-6 py-5">{c.membership_plan ? <span className="text-[10px] bg-[#D4AF37]/10 text-[#D4AF37] px-3 py-1 font-semibold tracking-wider uppercase">{c.membership_plan}</span> : <span className="text-[10px] text-[#1a1a1a]/20">No plan</span>}</td>
+              </tr>
+            );
+          })}</tbody>
         </table>
       </div>
     </div>
@@ -333,13 +335,15 @@ const AdminDashboard: React.FC<{ onExit: () => void }> = ({ onExit }) => {
       </div>
       {!mobile && collapsed && <button onClick={() => setCollapsed(false)} className="flex items-center justify-center py-4 text-white/20 hover:text-[#D4AF37]"><ChevronRight className="w-4 h-4" /></button>}
       {(!collapsed || mobile) && <div className="px-5 py-4"><div className="flex items-center gap-2.5 bg-[#D4AF37]/[0.06] border border-[#D4AF37]/10 px-4 py-2.5"><Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" /><span className="text-[10px] text-[#D4AF37] font-semibold uppercase tracking-[0.2em]">Admin Panel</span></div></div>}
-      <nav className="flex-1 px-3 py-2 space-y-1">{navItems.map(item => { const active = view === item.id; return (
-        <button key={item.id} onClick={() => nav(item.id)} className={`w-full flex items-center gap-3 px-3 py-3 transition-all relative ${!mobile && collapsed ? 'justify-center' : ''} ${active ? 'bg-[#D4AF37]/[0.08] text-[#D4AF37]' : 'text-white/40 hover:text-white/70 hover:bg-white/[0.02]'}`} title={collapsed && !mobile ? item.label : undefined}>
-          {active && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[2px] h-6 bg-[#D4AF37]" />}
-          <item.icon className={`w-[18px] h-[18px] flex-shrink-0 ${active ? 'text-[#D4AF37]' : ''}`} />
-          {(!collapsed || mobile) && <span className={`text-[13px] tracking-wide ${active ? 'font-medium' : 'font-light'}`}>{item.label}</span>}
-        </button>
-      ); })}</nav>
+      <nav className="flex-1 px-3 py-2 space-y-1">{navItems.map(item => {
+        const active = view === item.id; return (
+          <button key={item.id} onClick={() => nav(item.id)} className={`w-full flex items-center gap-3 px-3 py-3 transition-all relative ${!mobile && collapsed ? 'justify-center' : ''} ${active ? 'bg-[#D4AF37]/[0.08] text-[#D4AF37]' : 'text-white/40 hover:text-white/70 hover:bg-white/[0.02]'}`} title={collapsed && !mobile ? item.label : undefined}>
+            {active && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[2px] h-6 bg-[#D4AF37]" />}
+            <item.icon className={`w-[18px] h-[18px] flex-shrink-0 ${active ? 'text-[#D4AF37]' : ''}`} />
+            {(!collapsed || mobile) && <span className={`text-[13px] tracking-wide ${active ? 'font-medium' : 'font-light'}`}>{item.label}</span>}
+          </button>
+        );
+      })}</nav>
       <div className="border-t border-white/[0.04] p-3"><button onClick={onExit} className={`flex items-center gap-3 px-3 py-3 text-white/30 hover:text-[#D4AF37] transition-colors w-full ${!mobile && collapsed ? 'justify-center' : ''}`}><LogOut className="w-[18px] h-[18px]" />{(!collapsed || mobile) && <span className="text-[13px] font-light">Back to Website</span>}</button></div>
     </aside>
   );
@@ -414,7 +418,7 @@ const AppLayout: React.FC = () => {
             <div className="h-[1px] w-16 bg-gradient-to-l from-transparent to-[#D4AF37]/60" />
           </div>
           <h1 className="text-5xl md:text-7xl lg:text-8xl text-white/95 leading-[0.95] mb-8" style={{ animation: 'fadeInUp 1s 0.4s forwards', opacity: 0 }}>
-            <span className="font-extralight tracking-wide">Silence the noise.</span><br /><span className="italic font-light text-[#D4AF37]/80">Heal at home.</span>
+            <span className="font-extralight tracking-wide">Beyond Relaxation.</span><br /><span className="italic font-light text-[#D4AF37]/80">Real Recovery.</span>
           </h1>
           <p className="text-white/40 text-lg md:text-xl max-w-2xl mx-auto mb-16 font-light leading-relaxed" style={{ animation: 'fadeInUp 1s 0.6s forwards', opacity: 0 }}>Premium Ayurvedic & Physiotherapy wellness, delivered to your doorstep by certified medical professionals.</p>
           <div className="flex flex-col sm:flex-row justify-center gap-6" style={{ animation: 'fadeInUp 1s 0.8s forwards', opacity: 0 }}>

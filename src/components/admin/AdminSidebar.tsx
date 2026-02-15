@@ -2,10 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Leaf, LayoutDashboard, CalendarCheck, Users, BarChart3,
-  Settings, LogOut, ChevronLeft, ChevronRight, Sparkles
+  Settings, LogOut, ChevronLeft, ChevronRight, Sparkles,
+  ClipboardList, UserCog // Added icons
 } from 'lucide-react';
 
-export type AdminView = 'dashboard' | 'bookings' | 'customers' | 'analytics' | 'settings';
+export type AdminView = 'dashboard' | 'bookings' | 'customers' | 'services' | 'staff' | 'analytics' | 'settings';
 
 interface AdminSidebarProps {
   activeView: AdminView;
@@ -18,6 +19,8 @@ const NAV_ITEMS: { id: AdminView; label: string; icon: any; badge?: string }[] =
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'bookings', label: 'Bookings', icon: CalendarCheck },
   { id: 'customers', label: 'Customers', icon: Users },
+  { id: 'services', label: 'Services', icon: ClipboardList },
+  { id: 'staff', label: 'Staff', icon: UserCog },
   { id: 'analytics', label: 'Analytics', icon: BarChart3 },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
@@ -25,9 +28,8 @@ const NAV_ITEMS: { id: AdminView; label: string; icon: any; badge?: string }[] =
 const AdminSidebar: React.FC<AdminSidebarProps> = ({ activeView, onViewChange, collapsed, onToggle }) => {
   return (
     <aside
-      className={`fixed left-0 top-0 h-screen bg-[#0a0a0a] border-r border-white/[0.04] z-50 flex flex-col transition-all duration-500 ease-out ${
-        collapsed ? 'w-[72px]' : 'w-[260px]'
-      }`}
+      className={`fixed left-0 top-0 h-screen bg-[#0a0a0a] border-r border-white/[0.04] z-50 flex flex-col transition-all duration-500 ease-out ${collapsed ? 'w-[72px]' : 'w-[260px]'
+        }`}
     >
       {/* Logo */}
       <div className={`flex items-center h-[72px] border-b border-white/[0.04] px-5 ${collapsed ? 'justify-center' : 'justify-between'}`}>
@@ -80,13 +82,11 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({ activeView, onViewChange, c
             <button
               key={item.id}
               onClick={() => onViewChange(item.id)}
-              className={`w-full flex items-center gap-3 px-3 py-3 transition-all duration-300 group relative ${
-                collapsed ? 'justify-center' : ''
-              } ${
-                isActive
+              className={`w-full flex items-center gap-3 px-3 py-3 transition-all duration-300 group relative ${collapsed ? 'justify-center' : ''
+                } ${isActive
                   ? 'bg-[#D4AF37]/[0.08] text-[#D4AF37]'
                   : 'text-white/40 hover:text-white/70 hover:bg-white/[0.02]'
-              }`}
+                }`}
               title={collapsed ? item.label : undefined}
             >
               {isActive && (
@@ -107,9 +107,8 @@ const AdminSidebar: React.FC<AdminSidebarProps> = ({ activeView, onViewChange, c
       <div className="border-t border-white/[0.04] p-3">
         <Link
           to="/"
-          className={`flex items-center gap-3 px-3 py-3 text-white/30 hover:text-[#D4AF37] transition-colors ${
-            collapsed ? 'justify-center' : ''
-          }`}
+          className={`flex items-center gap-3 px-3 py-3 text-white/30 hover:text-[#D4AF37] transition-colors ${collapsed ? 'justify-center' : ''
+            }`}
           title="Back to Website"
         >
           <LogOut className="w-[18px] h-[18px] flex-shrink-0" />
