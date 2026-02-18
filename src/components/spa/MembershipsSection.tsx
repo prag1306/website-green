@@ -11,7 +11,7 @@ const MembershipsSection: React.FC<MembershipsSectionProps> = ({ onSelectPlan })
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section id="memberships" className="py-32 bg-[#0a0a0a] relative overflow-hidden">
+    <section id="memberships" className="py-32 bg-[#081912] relative overflow-hidden">
       {/* Ambient glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-[#D4AF37]/[0.02] rounded-full blur-[200px]" />
       
@@ -49,7 +49,7 @@ const MembershipsSection: React.FC<MembershipsSectionProps> = ({ onSelectPlan })
               style={{ transitionDelay: `${200 + i * 100}ms` }}
             >
               {plan.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#D4AF37] text-[#0a0a0a] text-[9px] font-bold px-5 py-1.5 tracking-[0.2em] uppercase flex items-center gap-1.5">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#D4AF37] text-[#081912] text-[9px] font-bold px-5 py-1.5 tracking-[0.2em] uppercase flex items-center gap-1.5">
                   <Crown className="w-3 h-3" /> Best Value
                 </div>
               )}
@@ -82,7 +82,7 @@ const MembershipsSection: React.FC<MembershipsSectionProps> = ({ onSelectPlan })
                 onClick={() => onSelectPlan({ ...plan, type: 'subscription' })}
                 className={`w-full py-4 text-[10px] font-bold uppercase tracking-[0.25em] transition-all duration-500 group/btn flex items-center justify-center gap-2 ${
                   plan.popular
-                    ? 'bg-[#D4AF37] text-[#0a0a0a] hover:bg-[#c9a432] hover:shadow-[0_0_40px_rgba(212,175,55,0.2)]'
+                    ? 'bg-[#D4AF37] text-[#081912] hover:bg-[#c9a432] hover:shadow-[0_0_40px_rgba(212,175,55,0.2)]'
                     : 'border border-white/10 text-white/60 hover:text-[#D4AF37] hover:border-[#D4AF37]/30'
                 }`}
               >

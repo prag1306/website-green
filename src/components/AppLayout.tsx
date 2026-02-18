@@ -63,7 +63,7 @@ const AppLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] font-sans text-[#1a1a1a] selection:bg-[#D4AF37] selection:text-white relative">
+    <div className="min-h-screen bg-[#0F2B22] font-sans text-[#E6F0EA] selection:bg-[#D4AF37] selection:text-white relative">
       {/* Global Styles */}
       <style>{`
         @keyframes fadeInUp {
@@ -112,7 +112,7 @@ const AppLayout: React.FC = () => {
       <AiConcierge onOpenBooking={() => setIsModalOpen(true)} onScrollTo={scrollTo} />
 
       {/* Toast */}
-      <div className={`fixed bottom-8 left-8 bg-[#0a0a0a] text-white px-8 py-5 shadow-2xl z-40 flex items-center gap-4 transition-all duration-500 transform border border-white/[0.06] ${
+      <div className={`fixed bottom-8 left-8 bg-[#081912] text-white px-8 py-5 shadow-2xl z-40 flex items-center gap-4 transition-all duration-500 transform border border-white/[0.06] ${
         showToast ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0 pointer-events-none'
       }`}>
         <div className="w-2 h-2 bg-[#D4AF37] rounded-full animate-pulse" />
@@ -144,13 +144,13 @@ const AppLayout: React.FC = () => {
       <RitualsSection onOpenDetail={openDetail} />
 
       {/* Wave Divider */}
-      <WaveDivider from="#FAF7F2" to="#0a0a0a" />
+      <WaveDivider from="#0F2B22" to="#081912" />
 
       {/* Memberships */}
       <MembershipsSection onSelectPlan={handleSelectPlan} />
 
       {/* Wave Divider (flipped) */}
-      <WaveDivider from="#0a0a0a" to="#FAF7F2" flip />
+      <WaveDivider from="#081912" to="#0F2B22" flip />
 
       {/* Philosophy */}
       <PhilosophySection />
@@ -162,13 +162,13 @@ const AppLayout: React.FC = () => {
       <RitualBuilder onOpenDetail={openDetail} onBookNow={() => setIsModalOpen(true)} />
 
       {/* Wave Divider */}
-      <WaveDivider from="#FAF7F2" to="#0a0a0a" />
+      <WaveDivider from="#0F2B22" to="#081912" />
 
       {/* Reviews */}
       <ReviewsSection />
 
       {/* Wave Divider (flipped) */}
-      <WaveDivider from="#0a0a0a" to="#FAF7F2" flip />
+      <WaveDivider from="#081912" to="#0F2B22" flip />
 
       {/* Contact CTA */}
       <ContactSection onBookNow={() => setIsModalOpen(true)} onCallConcierge={callConcierge} />

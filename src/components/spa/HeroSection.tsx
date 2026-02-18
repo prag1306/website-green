@@ -11,7 +11,7 @@ const HeroSection: React.FC<HeroProps> = ({ onBookNow, scrollTo }) => {
   const scrollY = useParallax();
 
   return (
-    <header className="relative h-screen flex items-center justify-center overflow-hidden bg-[#0a0a0a]">
+    <header className="relative h-screen flex items-center justify-center overflow-hidden bg-[#081912]">
       {/* Parallax Background */}
       <div
         className="absolute inset-0 z-0"
@@ -25,8 +25,8 @@ const HeroSection: React.FC<HeroProps> = ({ onBookNow, scrollTo }) => {
       </div>
 
       {/* Gradient Overlays */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-transparent to-[#0a0a0a] z-[1]" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/60 via-transparent to-[#0a0a0a]/60 z-[1]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#081912] via-transparent to-[#081912] z-[1]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#081912]/60 via-transparent to-[#081912]/60 z-[1]" />
 
       {/* Ambient glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#D4AF37]/5 rounded-full blur-[200px] z-[1]" />
@@ -56,7 +56,7 @@ const HeroSection: React.FC<HeroProps> = ({ onBookNow, scrollTo }) => {
         <div className="flex flex-col sm:flex-row justify-center gap-6 opacity-0 animate-[fadeInUp_1s_0.8s_forwards]">
           <button
             onClick={onBookNow}
-            className="group relative bg-[#D4AF37] text-[#0a0a0a] px-14 py-5 text-[11px] font-bold uppercase tracking-[0.3em] overflow-hidden transition-all duration-500 hover:shadow-[0_0_60px_rgba(212,175,55,0.3)]"
+            className="group relative bg-[#D4AF37] text-[#081912] px-14 py-5 text-[11px] font-bold uppercase tracking-[0.3em] overflow-hidden transition-all duration-500 hover:shadow-[0_0_60px_rgba(212,175,55,0.3)]"
           >
             <span className="relative z-10 flex items-center justify-center gap-3">
               Book Your Session
@@ -85,7 +85,7 @@ const HeroSection: React.FC<HeroProps> = ({ onBookNow, scrollTo }) => {
       </div>
 
       {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#FAF7F2] to-transparent z-[2]" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0F2B22] to-transparent z-[2]" />
     </header>
   );
 };

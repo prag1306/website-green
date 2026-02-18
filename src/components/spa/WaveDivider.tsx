@@ -6,7 +6,7 @@ interface WaveDividerProps {
   flip?: boolean;
 }
 
-const WaveDivider: React.FC<WaveDividerProps> = ({ from = '#FAF7F2', to = '#0a0a0a', flip = false }) => {
+const WaveDivider: React.FC<WaveDividerProps> = ({ from = '#0F2B22', to = '#081912', flip = false }) => {
   return (
     <div className={`relative w-full overflow-hidden ${flip ? 'rotate-180' : ''}`} style={{ marginTop: '-1px', marginBottom: '-1px' }}>
       <svg

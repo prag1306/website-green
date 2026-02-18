@@ -14,7 +14,7 @@ const GalleryStrip: React.FC = () => {
   const { ref, isVisible } = useScrollAnimation(0.05);
 
   return (
-    <section ref={ref} className="py-20 bg-[#FAF7F2] overflow-hidden">
+    <section ref={ref} className="py-20 bg-[#0F2B22] overflow-hidden">
       <div className={`transition-all duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
         <div className="flex gap-4 animate-marquee">
           {[...images, ...images].map((img, i) => (

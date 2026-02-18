@@ -96,10 +96,10 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, initialSer
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-[#0a0a0a]/85 backdrop-blur-xl" onClick={onClose} />
-      <div className="relative bg-[#FAF7F2] w-full max-w-md overflow-hidden h-[85vh] flex flex-col" style={{ animation: 'fadeInUp 0.5s ease-out' }}>
+      <div className="absolute inset-0 bg-[#081912]/85 backdrop-blur-xl" onClick={onClose} />
+      <div className="relative bg-[#0F2B22] w-full max-w-md overflow-hidden h-[85vh] flex flex-col" style={{ animation: 'fadeInUp 0.5s ease-out' }}>
         {/* Header */}
-        <div className="bg-[#0a0a0a] p-8 flex justify-between items-start flex-shrink-0">
+        <div className="bg-[#081912] p-8 flex justify-between items-start flex-shrink-0">
           <div className="flex-1 pr-8">
             <span className="text-[#D4AF37] text-[9px] font-bold tracking-[0.4em] uppercase block mb-3">
               Request Appointment
@@ -119,20 +119,20 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, initialSer
                 <button
                   key={s.id}
                   onClick={() => { setSelectedService(s); setStep(2); }}
-                  className="w-full flex justify-between items-center p-5 border border-[#1a1a1a]/5 hover:border-[#D4AF37]/30 hover:bg-[#D4AF37]/[0.02] transition-all group text-left"
+                  className="w-full flex justify-between items-center p-5 border border-[#E6F0EA]/5 hover:border-[#D4AF37]/30 hover:bg-[#D4AF37]/[0.02] transition-all group text-left"
                 >
                   <div>
-                    <span className="text-sm font-light text-[#1a1a1a] group-hover:text-[#D4AF37] block transition-colors flex items-center gap-2">
+                    <span className="text-sm font-light text-[#E6F0EA] group-hover:text-[#D4AF37] block transition-colors flex items-center gap-2">
                       {s.title}
-                      {s.isNew && <span className="bg-[#D4AF37] text-[#0a0a0a] text-[8px] font-bold px-2 py-0.5 tracking-wider uppercase">New</span>}
+                      {s.isNew && <span className="bg-[#D4AF37] text-[#081912] text-[8px] font-bold px-2 py-0.5 tracking-wider uppercase">New</span>}
                     </span>
-                    <span className="text-[10px] text-[#1a1a1a]/30 tracking-[0.15em] uppercase">{s.duration}</span>
+                    <span className="text-[10px] text-[#E6F0EA]/30 tracking-[0.15em] uppercase">{s.duration}</span>
                   </div>
-                  <span className="text-sm text-[#1a1a1a]/50 group-hover:text-[#D4AF37] font-light transition-colors">{s.price}</span>
+                  <span className="text-sm text-[#E6F0EA]/50 group-hover:text-[#D4AF37] font-light transition-colors">{s.price}</span>
                 </button>
               ))}
 
-              <div className="pt-6 border-t border-[#1a1a1a]/5">
+              <div className="pt-6 border-t border-[#E6F0EA]/5">
                 <p className="text-[10px] text-[#D4AF37] uppercase tracking-[0.3em] font-semibold text-center mb-4">Subscriptions</p>
                 {MEMBERSHIP_PLANS.map((s, idx) => (
                   <button
@@ -141,8 +141,8 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, initialSer
                     className="w-full flex justify-between items-center p-5 border border-[#D4AF37]/10 bg-[#D4AF37]/[0.02] hover:bg-[#D4AF37]/[0.05] transition-all group text-left mb-2"
                   >
                     <div>
-                      <span className="text-sm font-light text-[#1a1a1a] block">{s.title}</span>
-                      <span className="text-[10px] text-[#1a1a1a]/30 tracking-[0.15em] uppercase">{s.frequency}</span>
+                      <span className="text-sm font-light text-[#E6F0EA] block">{s.title}</span>
+                      <span className="text-[10px] text-[#E6F0EA]/30 tracking-[0.15em] uppercase">{s.frequency}</span>
                     </div>
                     <span className="text-sm text-[#D4AF37] font-semibold">{s.price}</span>
                   </button>
@@ -154,40 +154,40 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, initialSer
           {/* STEP SUB_SELECT */}
           {step === 'sub_select' && (
             <div className="space-y-3">
-              <div className="bg-[#1a1a1a]/[0.03] p-5 border-l-2 border-[#D4AF37] mb-6">
-                <p className="text-[9px] text-[#1a1a1a]/40 uppercase tracking-[0.2em] mb-1">Your Plan</p>
+              <div className="bg-[#0B231C]/[0.03] p-5 border-l-2 border-[#D4AF37] mb-6">
+                <p className="text-[9px] text-[#E6F0EA]/40 uppercase tracking-[0.2em] mb-1">Your Plan</p>
                 <div className="flex justify-between items-center">
-                  <p className="text-lg font-light text-[#1a1a1a] font-serif">{selectedPlan?.title}</p>
+                  <p className="text-lg font-light text-[#E6F0EA] font-serif">{selectedPlan?.title}</p>
                   <p className="text-[#D4AF37] font-semibold">{selectedPlan?.price}</p>
                 </div>
               </div>
-              <p className="text-sm text-[#1a1a1a]/40 font-light mb-4">Select your first included session:</p>
+              <p className="text-sm text-[#E6F0EA]/40 font-light mb-4">Select your first included session:</p>
 
               {DETAILED_SERVICES.map((s) => {
                 const isExpanded = viewingServiceId === s.id;
                 return (
-                  <div key={s.id} className={`border transition-all ${isExpanded ? 'border-[#D4AF37]/30 bg-white' : 'border-[#1a1a1a]/5 hover:border-[#D4AF37]/20'}`}>
+                  <div key={s.id} className={`border transition-all ${isExpanded ? 'border-[#D4AF37]/30 bg-[#14372C]' : 'border-[#E6F0EA]/5 hover:border-[#D4AF37]/20'}`}>
                     <button
                       onClick={() => setViewingServiceId(isExpanded ? null : s.id)}
                       className="w-full flex justify-between items-center p-5 text-left"
                     >
                       <div>
-                        <span className={`text-sm font-light block ${isExpanded ? 'text-[#D4AF37]' : 'text-[#1a1a1a]'}`}>{s.title}</span>
-                        <span className="text-[10px] text-[#1a1a1a]/30 tracking-[0.15em] uppercase">{s.duration}</span>
+                        <span className={`text-sm font-light block ${isExpanded ? 'text-[#D4AF37]' : 'text-[#E6F0EA]'}`}>{s.title}</span>
+                        <span className="text-[10px] text-[#E6F0EA]/30 tracking-[0.15em] uppercase">{s.duration}</span>
                       </div>
-                      {isExpanded ? <ChevronUp className="w-4 h-4 text-[#D4AF37]" /> : <ChevronDown className="w-4 h-4 text-[#1a1a1a]/20" />}
+                      {isExpanded ? <ChevronUp className="w-4 h-4 text-[#D4AF37]" /> : <ChevronDown className="w-4 h-4 text-[#E6F0EA]/20" />}
                     </button>
                     {isExpanded && (
                       <div className="px-5 pb-5" style={{ animation: 'fadeInUp 0.3s ease-out' }}>
-                        <p className="text-sm text-[#1a1a1a]/40 leading-relaxed border-t border-[#1a1a1a]/5 pt-3 mb-4 font-light">{s.description}</p>
+                        <p className="text-sm text-[#E6F0EA]/40 leading-relaxed border-t border-[#E6F0EA]/5 pt-3 mb-4 font-light">{s.description}</p>
                         <div className="flex flex-wrap gap-2 mb-4">
                           {s.benefits.slice(0, 3).map((b, i) => (
-                            <span key={i} className="text-[9px] text-[#1a1a1a]/30 border border-[#1a1a1a]/5 px-3 py-1 tracking-wider uppercase">{b}</span>
+                            <span key={i} className="text-[9px] text-[#E6F0EA]/30 border border-[#E6F0EA]/5 px-3 py-1 tracking-wider uppercase">{b}</span>
                           ))}
                         </div>
                         <button
                           onClick={() => { setSelectedService(s); setStep(2); }}
-                          className="w-full bg-[#1a1a1a] text-white py-3.5 text-[10px] font-bold uppercase tracking-[0.25em] hover:bg-[#D4AF37] hover:text-[#0a0a0a] transition-all duration-300"
+                          className="w-full bg-[#0B231C] text-white py-3.5 text-[10px] font-bold uppercase tracking-[0.25em] hover:bg-[#D4AF37] hover:text-[#081912] transition-all duration-300"
                         >
                           Select This Ritual
                         </button>
@@ -196,7 +196,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, initialSer
                   </div>
                 );
               })}
-              <button onClick={() => { setSelectedPlan(null); setStep(1); }} className="w-full text-[#1a1a1a]/30 text-xs hover:text-[#1a1a1a] mt-4 transition-colors">
+              <button onClick={() => { setSelectedPlan(null); setStep(1); }} className="w-full text-[#E6F0EA]/30 text-xs hover:text-[#E6F0EA] mt-4 transition-colors">
                 Change Plan
               </button>
             </div>
@@ -205,21 +205,21 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, initialSer
           {/* STEP 2: Details */}
           {step === 2 && (
             <div className="space-y-8">
-              <div className="bg-[#1a1a1a]/[0.03] p-5 border-l-2 border-[#D4AF37]">
-                <p className="text-[9px] text-[#1a1a1a]/40 uppercase tracking-[0.2em] mb-1">Booking Summary</p>
+              <div className="bg-[#0B231C]/[0.03] p-5 border-l-2 border-[#D4AF37]">
+                <p className="text-[9px] text-[#E6F0EA]/40 uppercase tracking-[0.2em] mb-1">Booking Summary</p>
                 {selectedPlan ? (
                   <>
                     <div className="flex justify-between items-center mb-1">
-                      <p className="text-lg font-light text-[#1a1a1a] font-serif">{selectedPlan.title}</p>
+                      <p className="text-lg font-light text-[#E6F0EA] font-serif">{selectedPlan.title}</p>
                       <p className="text-[#D4AF37] font-semibold">{selectedPlan.price}</p>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-[#1a1a1a]/40">
+                    <div className="flex items-center gap-2 text-xs text-[#E6F0EA]/40">
                       <span className="font-semibold text-[#D4AF37]">First Session:</span> {selectedService?.title}
                     </div>
                   </>
                 ) : (
                   <div className="flex justify-between items-center">
-                    <p className="text-lg font-light text-[#1a1a1a] font-serif">{selectedService?.title}</p>
+                    <p className="text-lg font-light text-[#E6F0EA] font-serif">{selectedService?.title}</p>
                     <p className="text-[#D4AF37] font-semibold">{selectedService?.price}</p>
                   </div>
                 )}
@@ -232,13 +232,13 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, initialSer
                   { k: 'phone', l: 'Phone Number', t: 'tel' }
                 ].map((f) => (
                   <div key={f.k}>
-                    <label className="text-[9px] text-[#1a1a1a]/40 uppercase tracking-[0.2em] block mb-2">{f.l}</label>
+                    <label className="text-[9px] text-[#E6F0EA]/40 uppercase tracking-[0.2em] block mb-2">{f.l}</label>
                     <input
                       type={f.t}
                       placeholder={f.l}
                       value={(formData as any)[f.k]}
                       onChange={(e) => { setFormData({ ...formData, [f.k]: e.target.value }); if (errors[f.k]) setErrors({ ...errors, [f.k]: '' }); }}
-                      className={`w-full bg-transparent border-b py-3 focus:outline-none text-sm font-light placeholder-[#1a1a1a]/20 ${errors[f.k] ? 'border-red-400' : 'border-[#1a1a1a]/10 focus:border-[#D4AF37]'
+                      className={`w-full bg-transparent border-b py-3 focus:outline-none text-sm font-light placeholder-[#E6F0EA]/20 ${errors[f.k] ? 'border-red-400' : 'border-[#E6F0EA]/10 focus:border-[#D4AF37]'
                         } transition-colors`}
                     />
                     {errors[f.k] && (
@@ -249,7 +249,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, initialSer
                   </div>
                 ))}
                 <div>
-                  <p className="text-[9px] text-[#1a1a1a]/40 uppercase tracking-[0.2em] mb-3">Preferred Therapist Gender</p>
+                  <p className="text-[9px] text-[#E6F0EA]/40 uppercase tracking-[0.2em] mb-3">Preferred Therapist Gender</p>
                   <div className="flex gap-6">
                     {['Female', 'Male', 'No Preference'].map(opt => (
                       <label key={opt} className="flex gap-2 cursor-pointer items-center">
@@ -261,7 +261,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, initialSer
                           onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
                           className="accent-[#D4AF37]"
                         />
-                        <span className="text-sm text-[#1a1a1a]/60 font-light">{opt}</span>
+                        <span className="text-sm text-[#E6F0EA]/60 font-light">{opt}</span>
                       </label>
                     ))}
                   </div>
@@ -277,7 +277,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, initialSer
               <button
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="w-full group bg-[#1a1a1a] text-white py-5 text-[10px] font-bold uppercase tracking-[0.25em] hover:bg-[#D4AF37] hover:text-[#0a0a0a] transition-all duration-500 flex items-center justify-center gap-2 mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full group bg-[#0B231C] text-white py-5 text-[10px] font-bold uppercase tracking-[0.25em] hover:bg-[#D4AF37] hover:text-[#081912] transition-all duration-500 flex items-center justify-center gap-2 mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>
@@ -291,7 +291,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, initialSer
               </button>
               <button
                 onClick={() => selectedPlan ? setStep('sub_select') : setStep(1)}
-                className="w-full text-[#1a1a1a]/30 text-xs hover:text-[#1a1a1a] mt-2 transition-colors"
+                className="w-full text-[#E6F0EA]/30 text-xs hover:text-[#E6F0EA] mt-2 transition-colors"
               >
                 Go Back
               </button>
@@ -304,9 +304,9 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, initialSer
               <div className="w-20 h-20 bg-[#D4AF37]/10 rounded-full flex items-center justify-center mx-auto mb-8">
                 <Check className="w-8 h-8 text-[#D4AF37]" />
               </div>
-              <h4 className="text-2xl font-light text-[#1a1a1a] mb-4 tracking-tight font-serif">Request Received</h4>
-              <p className="text-[#1a1a1a]/40 mb-10 font-light leading-relaxed">
-                Thank you, <span className="text-[#1a1a1a]/70 font-medium">{formData.name}</span>. Your booking has been saved. Our concierge will contact you at <span className="text-[#1a1a1a]/70 font-medium">{formData.phone}</span> to finalize your appointment.
+              <h4 className="text-2xl font-light text-[#E6F0EA] mb-4 tracking-tight font-serif">Request Received</h4>
+              <p className="text-[#E6F0EA]/40 mb-10 font-light leading-relaxed">
+                Thank you, <span className="text-[#E6F0EA]/70 font-medium">{formData.name}</span>. Your booking has been saved. Our concierge will contact you at <span className="text-[#E6F0EA]/70 font-medium">{formData.phone}</span> to finalize your appointment.
               </p>
               <button
                 onClick={onClose}

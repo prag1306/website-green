@@ -9,9 +9,9 @@ const PhilosophySection: React.FC = () => {
   const { ref: valuesRef, isVisible: valuesVisible } = useScrollAnimation();
 
   return (
-    <section id="philosophy" className="bg-[#FAF7F2] relative overflow-hidden">
+    <section id="philosophy" className="bg-[#0F2B22] relative overflow-hidden">
       {/* Organic shapes */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-[#8B9D83]/[0.04] rounded-l-[50%] translate-x-1/4" />
+      <div className="absolute top-0 right-0 w-1/3 h-full bg-[#7CDEAB]/[0.04] rounded-l-[50%] translate-x-1/4" />
       <div className="absolute bottom-0 left-0 w-1/4 h-1/2 bg-[#D4AF37]/[0.02] rounded-r-[50%] -translate-x-1/4" />
 
       {/* Founding Story */}
@@ -21,12 +21,12 @@ const PhilosophySection: React.FC = () => {
             <span className="text-[#D4AF37] text-[10px] font-semibold tracking-[0.5em] uppercase block mb-6">
               Our Story
             </span>
-            <h2 className="text-4xl md:text-5xl font-extralight text-[#1a1a1a] mb-8 tracking-tight leading-tight">
+            <h2 className="text-4xl md:text-5xl font-extralight text-[#E6F0EA] mb-8 tracking-tight leading-tight">
               Born from a belief that <br />
-              <span className="italic text-[#8B9D83]">healing deserves reverence</span>
+              <span className="italic text-[#7CDEAB]">healing deserves reverence</span>
             </h2>
             <div className="w-12 h-[1px] bg-[#D4AF37] mx-auto mb-12" />
-            <div className="space-y-6 text-[#1a1a1a]/50 text-lg font-light leading-[1.9]">
+            <div className="space-y-6 text-[#E6F0EA]/50 text-lg font-light leading-[1.9]">
               <p>
                 We started RestoreRover because we saw what was missing. While generalist platforms 
                 connect you to service providers, they often lack the depth of true therapeutic care.
@@ -34,7 +34,7 @@ const PhilosophySection: React.FC = () => {
               <p>
                 We realized that genuine wellness isn't a commodity—it requires medical oversight, 
                 authentic Ayurvedic traditions, and therapists who aren't just "gig workers" but 
-                <strong className="text-[#1a1a1a]/70"> master practitioners</strong>. We built this to offer what others couldn't: 
+                <strong className="text-[#E6F0EA]/70"> master practitioners</strong>. We built this to offer what others couldn't: 
                 clinical precision wrapped in the luxury of a spa, right where you need it most.
               </p>
             </div>
@@ -53,7 +53,7 @@ const PhilosophySection: React.FC = () => {
                 alt="Premium oils"
                 className="w-full h-[500px] lg:h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-[2s]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/70 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#081912]/70 via-transparent to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-12">
                 <p className="text-[#D4AF37] italic text-xl lg:text-2xl font-light leading-relaxed">
                   "The body heals when the mind is quiet."
@@ -63,7 +63,7 @@ const PhilosophySection: React.FC = () => {
             </div>
 
             {/* Values */}
-            <div className="w-full lg:w-1/2 bg-[#1a1a1a] flex items-center">
+            <div className="w-full lg:w-1/2 bg-[#0B231C] flex items-center">
               <div className="p-12 lg:p-20 space-y-10">
                 <div>
                   <span className="text-[#D4AF37] text-[9px] font-bold tracking-[0.4em] uppercase block mb-4">
@@ -71,7 +71,7 @@ const PhilosophySection: React.FC = () => {
                   </span>
                   <h3 className="text-3xl lg:text-4xl font-extralight text-white/90 tracking-tight leading-tight">
                     Serenity in <br />
-                    <span className="italic text-[#8B9D83]/80">your space</span>
+                    <span className="italic text-[#7CDEAB]/80">your space</span>
                   </h3>
                 </div>
 
@@ -97,7 +97,7 @@ const PhilosophySection: React.FC = () => {
       </div>
 
       {/* Stats Bar */}
-      <div ref={valuesRef} className="bg-[#1a1a1a] border-t border-white/[0.04]">
+      <div ref={valuesRef} className="bg-[#0B231C] border-t border-white/[0.04]">
         <div className={`max-w-[1400px] mx-auto px-8 py-20 transition-all duration-1000 ${valuesVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
             {[

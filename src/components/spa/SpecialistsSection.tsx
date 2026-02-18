@@ -11,7 +11,7 @@ const SpecialistsSection: React.FC<SpecialistsSectionProps> = ({ onBookNow }) =>
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section id="specialists" className="py-32 bg-[#FAF7F2] relative overflow-hidden">
+    <section id="specialists" className="py-32 bg-[#0F2B22] relative overflow-hidden">
       <div className="absolute -top-20 right-0 w-[400px] h-[400px] bg-[#D4AF37]/[0.03] rounded-full blur-3xl" />
 
       <div ref={ref} className="max-w-[1400px] mx-auto px-8">
@@ -20,11 +20,11 @@ const SpecialistsSection: React.FC<SpecialistsSectionProps> = ({ onBookNow }) =>
           <span className="text-[#D4AF37] text-[10px] font-semibold tracking-[0.5em] uppercase block mb-6">
             Our Team
           </span>
-          <h2 className="text-4xl md:text-5xl font-extralight text-[#1a1a1a] mb-6 tracking-tight">
-            Master <span className="italic text-[#8B9D83]">Practitioners</span>
+          <h2 className="text-4xl md:text-5xl font-extralight text-[#E6F0EA] mb-6 tracking-tight">
+            Master <span className="italic text-[#7CDEAB]">Practitioners</span>
           </h2>
           <div className="w-12 h-[1px] bg-[#D4AF37] mx-auto mb-8" />
-          <p className="text-[#1a1a1a]/40 max-w-xl mx-auto font-light leading-relaxed">
+          <p className="text-[#E6F0EA]/40 max-w-xl mx-auto font-light leading-relaxed">
             We don't hire freelancers. We employ licensed medical professionals with verified credentials and years of clinical experience.
           </p>
         </div>
@@ -44,7 +44,7 @@ const SpecialistsSection: React.FC<SpecialistsSectionProps> = ({ onBookNow }) =>
                   alt={s.name}
                   className="w-full h-full object-cover grayscale-[40%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/80 via-[#0a0a0a]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#081912]/80 via-[#081912]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 {/* Hover content */}
                 <div className="absolute bottom-0 left-0 right-0 p-8 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
@@ -59,7 +59,7 @@ const SpecialistsSection: React.FC<SpecialistsSectionProps> = ({ onBookNow }) =>
                   </div>
                   <button
                     onClick={(e) => { e.stopPropagation(); onBookNow(); }}
-                    className="mt-6 text-[10px] font-bold uppercase tracking-[0.25em] text-[#D4AF37] border border-[#D4AF37]/30 px-6 py-2.5 hover:bg-[#D4AF37] hover:text-[#0a0a0a] transition-all duration-300"
+                    className="mt-6 text-[10px] font-bold uppercase tracking-[0.25em] text-[#D4AF37] border border-[#D4AF37]/30 px-6 py-2.5 hover:bg-[#D4AF37] hover:text-[#081912] transition-all duration-300"
                   >
                     Book with {s.name.split(' ')[0]}
                   </button>
@@ -68,7 +68,7 @@ const SpecialistsSection: React.FC<SpecialistsSectionProps> = ({ onBookNow }) =>
 
               {/* Name */}
               <div className="space-y-1">
-                <h3 className="text-lg font-light text-[#1a1a1a] tracking-wide group-hover:text-[#D4AF37] transition-colors duration-500">
+                <h3 className="text-lg font-light text-[#E6F0EA] tracking-wide group-hover:text-[#D4AF37] transition-colors duration-500">
                   {s.name}
                 </h3>
                 <p className="text-[10px] text-[#D4AF37]/70 uppercase tracking-[0.25em] font-semibold">{s.role}</p>

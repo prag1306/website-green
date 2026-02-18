@@ -75,19 +75,19 @@ const AiConcierge: React.FC<AiConciergeProps> = ({ onOpenBooking, onScrollTo }) 
       <button
         ref={toggleButtonRef}
         onClick={() => setIsOpen(!isOpen)}
-        className={`fixed bottom-8 right-8 z-40 bg-[#0a0a0a] text-[#D4AF37] p-4 shadow-2xl hover:scale-105 transition-all duration-300 border border-[#D4AF37]/20 hover:border-[#D4AF37]/40 ${isOpen ? 'opacity-0 pointer-events-none scale-90' : 'opacity-100 scale-100'}`}
+        className={`fixed bottom-8 right-8 z-40 bg-[#081912] text-[#D4AF37] p-4 shadow-2xl hover:scale-105 transition-all duration-300 border border-[#D4AF37]/20 hover:border-[#D4AF37]/40 ${isOpen ? 'opacity-0 pointer-events-none scale-90' : 'opacity-100 scale-100'}`}
       >
         <Sparkles className="w-6 h-6" />
       </button>
 
       <div
         ref={chatContainerRef}
-        className={`fixed bottom-8 right-8 z-50 w-80 md:w-96 bg-[#FAF7F2] shadow-2xl overflow-hidden transition-all duration-500 origin-bottom-right border border-[#1a1a1a]/5 flex flex-col ${
+        className={`fixed bottom-8 right-8 z-50 w-80 md:w-96 bg-[#0F2B22] shadow-2xl overflow-hidden transition-all duration-500 origin-bottom-right border border-[#E6F0EA]/5 flex flex-col ${
           isOpen ? 'scale-100 opacity-100 translate-y-0' : 'scale-90 opacity-0 translate-y-10 pointer-events-none'
         }`}
         style={{ maxHeight: '550px', height: '480px' }}
       >
-        <div className="bg-[#0a0a0a] p-5 flex justify-between items-center flex-shrink-0">
+        <div className="bg-[#081912] p-5 flex justify-between items-center flex-shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 bg-[#D4AF37]/10 flex items-center justify-center">
               <Sparkles className="w-4 h-4 text-[#D4AF37]" />
@@ -109,15 +109,15 @@ const AiConcierge: React.FC<AiConciergeProps> = ({ onOpenBooking, onScrollTo }) 
             <div key={i} className={`flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}`}>
               <div className={`max-w-[85%] p-3.5 text-sm leading-relaxed font-light ${
                 m.sender === 'user'
-                  ? 'bg-[#0a0a0a] text-white/80 rounded-t-lg rounded-bl-lg'
-                  : 'bg-[#1a1a1a]/[0.04] text-[#1a1a1a]/70 rounded-t-lg rounded-br-lg border border-[#1a1a1a]/5'
+                  ? 'bg-[#081912] text-white/80 rounded-t-lg rounded-bl-lg'
+                  : 'bg-[#0B231C]/[0.04] text-[#E6F0EA]/70 rounded-t-lg rounded-br-lg border border-[#E6F0EA]/5'
               }`}>
                 {m.text}
               </div>
               {m.action && (
                 <button
                   onClick={m.action.h}
-                  className="mt-2 text-[9px] bg-[#D4AF37] text-[#0a0a0a] px-4 py-2 font-bold uppercase tracking-[0.2em] hover:bg-[#c9a432] transition-colors"
+                  className="mt-2 text-[9px] bg-[#D4AF37] text-[#081912] px-4 py-2 font-bold uppercase tracking-[0.2em] hover:bg-[#c9a432] transition-colors"
                 >
                   {m.action.t}
                 </button>
@@ -126,25 +126,25 @@ const AiConcierge: React.FC<AiConciergeProps> = ({ onOpenBooking, onScrollTo }) 
           ))}
           {isTyping && (
             <div className="flex items-start">
-              <div className="bg-[#1a1a1a]/[0.04] border border-[#1a1a1a]/5 p-3 rounded-t-lg rounded-br-lg flex gap-1.5">
-                <span className="w-1.5 h-1.5 bg-[#1a1a1a]/20 rounded-full animate-bounce" />
-                <span className="w-1.5 h-1.5 bg-[#1a1a1a]/20 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
-                <span className="w-1.5 h-1.5 bg-[#1a1a1a]/20 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
+              <div className="bg-[#0B231C]/[0.04] border border-[#E6F0EA]/5 p-3 rounded-t-lg rounded-br-lg flex gap-1.5">
+                <span className="w-1.5 h-1.5 bg-[#0B231C]/20 rounded-full animate-bounce" />
+                <span className="w-1.5 h-1.5 bg-[#0B231C]/20 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
+                <span className="w-1.5 h-1.5 bg-[#0B231C]/20 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
               </div>
             </div>
           )}
           <div ref={endRef} />
         </div>
 
-        <form onSubmit={handleSend} className="p-3 bg-white border-t border-[#1a1a1a]/5 flex gap-2 flex-shrink-0">
+        <form onSubmit={handleSend} className="p-3 bg-[#14372C] border-t border-[#E6F0EA]/5 flex gap-2 flex-shrink-0">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask concierge..."
-            className="flex-1 bg-[#FAF7F2] px-4 py-2.5 text-sm font-light focus:outline-none focus:ring-1 focus:ring-[#D4AF37]/30 border border-[#1a1a1a]/5"
+            className="flex-1 bg-[#0F2B22] px-4 py-2.5 text-sm font-light focus:outline-none focus:ring-1 focus:ring-[#D4AF37]/30 border border-[#E6F0EA]/5"
           />
-          <button type="submit" className="bg-[#0a0a0a] text-[#D4AF37] p-2.5 hover:bg-[#D4AF37] hover:text-[#0a0a0a] transition-all duration-300">
+          <button type="submit" className="bg-[#081912] text-[#D4AF37] p-2.5 hover:bg-[#D4AF37] hover:text-[#081912] transition-all duration-300">
             <Send className="w-4 h-4" />
           </button>
         </form>

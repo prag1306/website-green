@@ -25,7 +25,7 @@ const RitualItem: React.FC<{ service: ServiceType; index: number; onOpenDetail: 
           alt={service.title}
           className="w-full h-[500px] lg:h-[600px] object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[2s]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/40 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#081912]/40 via-transparent to-transparent" />
         
         {/* Floating price */}
         <div className={`absolute bottom-8 ${isEven ? 'right-8' : 'left-8'} bg-white/10 backdrop-blur-xl border border-white/20 px-6 py-3`}>
@@ -36,36 +36,36 @@ const RitualItem: React.FC<{ service: ServiceType; index: number; onOpenDetail: 
       </div>
 
       {/* Content */}
-      <div className="w-full lg:w-1/2 bg-[#FAF7F2] flex items-center">
+      <div className="w-full lg:w-1/2 bg-[#0F2B22] flex items-center">
         <div className="p-12 lg:p-20 space-y-8 max-w-xl">
           <div>
             <span className="text-[#D4AF37] text-[9px] font-bold tracking-[0.4em] uppercase block mb-4">
               {service.category || 'Ritual'} {String(index + 1).padStart(2, '0')}
             </span>
-            <h3 className="text-3xl lg:text-4xl font-light text-[#1a1a1a] tracking-tight leading-tight">
+            <h3 className="text-3xl lg:text-4xl font-light text-[#E6F0EA] tracking-tight leading-tight">
               {service.title}
             </h3>
           </div>
 
           <div className="space-y-6">
             <div>
-              <h4 className="text-[#1a1a1a] font-semibold text-[10px] uppercase tracking-[0.3em] mb-3 flex items-center gap-2">
+              <h4 className="text-[#E6F0EA] font-semibold text-[10px] uppercase tracking-[0.3em] mb-3 flex items-center gap-2">
                 <Info className="w-3.5 h-3.5 text-[#D4AF37]" /> The Experience
               </h4>
-              <p className="text-[#1a1a1a]/50 text-sm leading-[1.8] font-light">{service.description}</p>
+              <p className="text-[#E6F0EA]/50 text-sm leading-[1.8] font-light">{service.description}</p>
             </div>
 
             <div>
-              <h4 className="text-[#1a1a1a] font-semibold text-[10px] uppercase tracking-[0.3em] mb-3 flex items-center gap-2">
+              <h4 className="text-[#E6F0EA] font-semibold text-[10px] uppercase tracking-[0.3em] mb-3 flex items-center gap-2">
                 <Activity className="w-3.5 h-3.5 text-[#D4AF37]" /> The Method
               </h4>
-              <p className="text-[#1a1a1a]/50 text-sm leading-[1.8] font-light">{service.howItWorks}</p>
+              <p className="text-[#E6F0EA]/50 text-sm leading-[1.8] font-light">{service.howItWorks}</p>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-3">
             {service.benefits.map((b, i) => (
-              <span key={i} className="text-[10px] text-[#1a1a1a]/40 border border-[#1a1a1a]/10 px-4 py-1.5 tracking-wider uppercase">
+              <span key={i} className="text-[10px] text-[#E6F0EA]/40 border border-[#E6F0EA]/10 px-4 py-1.5 tracking-wider uppercase">
                 {b}
               </span>
             ))}
@@ -73,7 +73,7 @@ const RitualItem: React.FC<{ service: ServiceType; index: number; onOpenDetail: 
 
           <button
             onClick={() => onOpenDetail(service)}
-            className="group/btn inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1a1a1a] hover:text-[#D4AF37] transition-colors duration-500"
+            className="group/btn inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#E6F0EA] hover:text-[#D4AF37] transition-colors duration-500"
           >
             View Full Details
             <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-2 transition-transform duration-500" />
@@ -90,17 +90,17 @@ const RitualsSection: React.FC<RitualsSectionProps> = ({ onOpenDetail }) => {
   const featuredServices = DETAILED_SERVICES.slice(0, 5);
 
   return (
-    <section id="rituals" className="bg-[#FAF7F2]">
+    <section id="rituals" className="bg-[#0F2B22]">
       {/* Section Header */}
       <div ref={ref} className={`py-32 text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
         <span className="text-[#D4AF37] text-[10px] font-semibold tracking-[0.5em] uppercase block mb-6">
           The Art of Healing
         </span>
-        <h2 className="text-4xl md:text-6xl font-extralight text-[#1a1a1a] mb-6 tracking-tight">
-          Each ritual, <span className="italic text-[#8B9D83]">a ceremony</span>
+        <h2 className="text-4xl md:text-6xl font-extralight text-[#E6F0EA] mb-6 tracking-tight">
+          Each ritual, <span className="italic text-[#7CDEAB]">a ceremony</span>
         </h2>
         <div className="w-12 h-[1px] bg-[#D4AF37] mx-auto mb-8" />
-        <p className="text-[#1a1a1a]/40 max-w-xl mx-auto font-light">
+        <p className="text-[#E6F0EA]/40 max-w-xl mx-auto font-light">
           Discover the philosophy and technique behind every treatment we offer.
         </p>
       </div>

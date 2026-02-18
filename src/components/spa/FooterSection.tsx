@@ -42,7 +42,7 @@ const FooterSection: React.FC<FooterSectionProps> = ({ scrollTo, onOpenDetail, o
   };
 
   return (
-    <footer className="bg-[#0a0a0a] text-white/40 relative">
+    <footer className="bg-[#081912] text-white/40 relative">
       {/* Main Footer */}
       <div className="max-w-[1400px] mx-auto px-8 py-24">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-16">

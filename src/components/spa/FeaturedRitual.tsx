@@ -10,7 +10,7 @@ const FeaturedRitual: React.FC<FeaturedRitualProps> = ({ onBookNow }) => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section className="relative bg-[#0a0a0a] overflow-hidden">
+    <section className="relative bg-[#081912] overflow-hidden">
       <div ref={ref} className="flex flex-col lg:flex-row min-h-[600px]">
         {/* Image */}
         <div className="w-full lg:w-1/2 relative">
@@ -19,8 +19,8 @@ const FeaturedRitual: React.FC<FeaturedRitualProps> = ({ onBookNow }) => {
             alt="Signature ritual"
             className="w-full h-[400px] lg:h-full object-cover opacity-80"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0a0a0a] hidden lg:block" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent lg:hidden" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#081912] hidden lg:block" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#081912] to-transparent lg:hidden" />
         </div>
 
         {/* Content */}
@@ -52,7 +52,7 @@ const FeaturedRitual: React.FC<FeaturedRitualProps> = ({ onBookNow }) => {
             </div>
             <button
               onClick={onBookNow}
-              className="group inline-flex items-center gap-3 bg-[#D4AF37] text-[#0a0a0a] px-10 py-4 text-[11px] font-bold uppercase tracking-[0.25em] hover:bg-[#c9a432] transition-all duration-500 hover:shadow-[0_0_40px_rgba(212,175,55,0.2)]"
+              className="group inline-flex items-center gap-3 bg-[#D4AF37] text-[#081912] px-10 py-4 text-[11px] font-bold uppercase tracking-[0.25em] hover:bg-[#c9a432] transition-all duration-500 hover:shadow-[0_0_40px_rgba(212,175,55,0.2)]"
             >
               Book This Ritual
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

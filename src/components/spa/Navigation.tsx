@@ -33,7 +33,7 @@ const Navigation: React.FC<NavigationProps> = ({ isScrolled, onBookNow, scrollTo
   return (
     <>
       <nav className={`fixed w-full z-50 transition-all duration-1000 ease-out ${isScrolled
-        ? 'bg-[#0a0a0a]/80 backdrop-blur-2xl shadow-[0_1px_0_rgba(212,175,55,0.1)] py-4'
+        ? 'bg-[#081912]/80 backdrop-blur-2xl shadow-[0_1px_0_rgba(212,175,55,0.1)] py-4'
         : 'bg-transparent py-8'
         }`}>
         <div className="max-w-[1400px] mx-auto px-8 flex justify-between items-center">
@@ -64,7 +64,7 @@ const Navigation: React.FC<NavigationProps> = ({ isScrolled, onBookNow, scrollTo
             {!isAdmin && (
               <button
                 onClick={onBookNow}
-                className="ml-4 bg-transparent border border-[#D4AF37]/40 text-[#D4AF37] px-8 py-2.5 text-[11px] font-semibold uppercase tracking-[0.25em] hover:bg-[#D4AF37] hover:text-[#0a0a0a] transition-all duration-500 hover:shadow-[0_0_30px_rgba(212,175,55,0.2)]"
+                className="ml-4 bg-transparent border border-[#D4AF37]/40 text-[#D4AF37] px-8 py-2.5 text-[11px] font-semibold uppercase tracking-[0.25em] hover:bg-[#D4AF37] hover:text-[#081912] transition-all duration-500 hover:shadow-[0_0_30px_rgba(212,175,55,0.2)]"
               >
                 Reserve
               </button>
@@ -85,7 +85,7 @@ const Navigation: React.FC<NavigationProps> = ({ isScrolled, onBookNow, scrollTo
 
                 {dropdownOpen && (
                   <div
-                    className="absolute right-0 top-12 w-52 bg-[#0a0a0a] border border-white/[0.08] shadow-2xl z-50"
+                    className="absolute right-0 top-12 w-52 bg-[#081912] border border-white/[0.08] shadow-2xl z-50"
                     style={{ animation: 'fadeInUp 0.2s ease-out' }}
                   >
                     <div className="px-4 py-3 border-b border-white/[0.04]">
@@ -138,7 +138,7 @@ const Navigation: React.FC<NavigationProps> = ({ isScrolled, onBookNow, scrollTo
       </nav>
 
       {/* Mobile Menu */}
-      <div className={`fixed inset-0 z-[45] bg-[#0a0a0a]/98 backdrop-blur-3xl transition-all duration-700 lg:hidden flex flex-col items-center justify-center gap-8 ${mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+      <div className={`fixed inset-0 z-[45] bg-[#081912]/98 backdrop-blur-3xl transition-all duration-700 lg:hidden flex flex-col items-center justify-center gap-8 ${mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}>
         <button className="absolute top-6 right-8 text-white/60 hover:text-[#D4AF37]" onClick={() => setMobileOpen(false)}>
           <X className="w-7 h-7" />
@@ -156,7 +156,7 @@ const Navigation: React.FC<NavigationProps> = ({ isScrolled, onBookNow, scrollTo
         {!isAdmin && (
           <button
             onClick={() => { onBookNow(); setMobileOpen(false); }}
-            className="mt-4 border border-[#D4AF37]/40 text-[#D4AF37] px-12 py-4 text-sm font-semibold uppercase tracking-[0.25em] hover:bg-[#D4AF37] hover:text-[#0a0a0a] transition-all duration-500"
+            className="mt-4 border border-[#D4AF37]/40 text-[#D4AF37] px-12 py-4 text-sm font-semibold uppercase tracking-[0.25em] hover:bg-[#D4AF37] hover:text-[#081912] transition-all duration-500"
           >
             Reserve Now
           </button>

@@ -31,7 +31,7 @@ const ReviewsSection: React.FC = () => {
   );
 
   return (
-    <section id="reviews" className="py-32 bg-[#0a0a0a] relative overflow-hidden">
+    <section id="reviews" className="py-32 bg-[#081912] relative overflow-hidden">
       {/* Ambient */}
       <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#D4AF37]/[0.02] rounded-full blur-[200px]" />
 
